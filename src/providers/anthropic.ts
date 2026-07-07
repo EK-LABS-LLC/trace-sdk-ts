@@ -261,16 +261,30 @@ function wrapMessagesCreate(
     }
 
     const startTime = getStartTime();
-    const { cleanBody, pulseSessionId, pulseMetadata } = extractPulseParams(
-      body as unknown as Record<string, unknown>
-    );
+    const {
+      cleanBody,
+      pulseSessionId,
+      pulseSessionName,
+      pulseTraceName,
+      pulsePromptPreview,
+      pulseMetadata,
+    } = extractPulseParams(body as unknown as Record<string, unknown>);
     const requestBody = cleanBody;
     const isStreaming = "stream" in body && body.stream === true;
 
     const traceMetadata = resolveTraceMetadata(
-      { sessionId: options?.sessionId, metadata: options?.metadata },
+      {
+        sessionId: options?.sessionId,
+        sessionName: options?.sessionName,
+        traceName: options?.traceName,
+        promptPreview: options?.promptPreview,
+        metadata: options?.metadata,
+      },
       pulseSessionId,
-      pulseMetadata
+      pulseMetadata,
+      pulseSessionName,
+      pulseTraceName,
+      pulsePromptPreview
     );
 
     if (isStreaming) {

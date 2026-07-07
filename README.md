@@ -1,6 +1,7 @@
 # @eklabs/pulse-sdk
 
-Official TypeScript SDK for Pulse trace ingestion.
+Official TypeScript SDK for Pulse trace ingestion. The SDK observes supported LLM clients and
+exports calls as OTLP HTTP JSON traces to Pulse.
 
 ## Install
 

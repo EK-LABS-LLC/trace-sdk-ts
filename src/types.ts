@@ -16,6 +16,7 @@ export type TraceStatus = "success" | "error";
 
 export interface Trace {
   trace_id: string;
+  span_id: string;
   timestamp: string;
   provider: Provider;
   model_requested: string;
@@ -32,6 +33,9 @@ export interface Trace {
   cost_cents?: number;
   latency_ms: number;
   session_id?: string;
+  session_name?: string;
+  trace_name?: string;
+  prompt_preview?: string;
   metadata?: Record<string, unknown>;
 }
 
@@ -46,11 +50,17 @@ export interface NormalizedResponse {
 
 export interface ObserveOptions {
   sessionId?: string;
+  sessionName?: string;
+  traceName?: string;
+  promptPreview?: string;
   metadata?: Record<string, unknown>;
 }
 
 export interface PulseParams {
   pulseSessionId?: string;
+  pulseSessionName?: string;
+  pulseTraceName?: string;
+  pulsePromptPreview?: string;
   pulseMetadata?: Record<string, unknown>;
 }
 

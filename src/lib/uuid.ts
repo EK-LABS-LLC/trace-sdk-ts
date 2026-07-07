@@ -21,3 +21,38 @@ export function generateUUID(): string {
     return v.toString(16);
   });
 }
+
+function getRandomBytes(length: number): Uint8Array {
+  const bytes = new Uint8Array(length);
+
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    crypto.getRandomValues(bytes);
+    return bytes;
+  }
+
+  for (let i = 0; i < length; i += 1) {
+    bytes[i] = Math.floor(Math.random() * 256);
+  }
+
+  return bytes;
+}
+
+function randomHex(byteLength: number): string {
+  let hex = "";
+
+  while (/^0+$/.test(hex) || hex.length === 0) {
+    hex = Array.from(getRandomBytes(byteLength), (byte) => byte.toString(16).padStart(2, "0")).join(
+      ""
+    );
+  }
+
+  return hex;
+}
+
+export function generateTraceId(): string {
+  return randomHex(16);
+}
+
+export function generateSpanId(): string {
+  return randomHex(8);
+}
